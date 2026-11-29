@@ -1,0 +1,12 @@
+type,prefix,max_length,origin_asn,expected_state
+roa,203.0.112.0/22,22,64500,
+roa,198.51.100.0/24,24,64501,
+roa,10.20.0.0/20,22,64500,
+announcement,203.0.112.0/22,,64500,Valid
+announcement,203.0.113.0/24,,64500,Invalid
+announcement,198.51.100.0/24,,64510,Invalid
+announcement,192.0.2.0/24,,64502,NotFound
+announcement,10.20.4.0/22,,64500,Valid
+announcement,10.20.4.0/24,,64500,Invalid
+announcement,10.20.0.0/19,,64500,NotFound
+announcement,10.20.0.0/21,,64511,Invalid

@@ -1,0 +1,39 @@
+name: policy
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# Read-only token: this workflow only reads the repo, it never writes to it.
+permissions:
+  contents: read
+
+jobs:
+  policy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+
+      # Each step below exits non-zero on failure, which fails the build
+      # and skips the remaining steps.
+      - name: Run all tests
+        run: python -m pytest -v
+
+      - name: Validate ROV (results must match generator intent)
+        run: python validate_rov.py
+
+      - name: Lint router configs
+        run: python lint_configs.py
